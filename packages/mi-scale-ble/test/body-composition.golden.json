@@ -1,0 +1,338 @@
+[
+  {
+    "input": {
+      "weight": 70.7,
+      "impedance": 442,
+      "height": 182,
+      "age": 29,
+      "sex": "male"
+    },
+    "expected": {
+      "bmi": 21.3,
+      "idealWeight": 71.4,
+      "bmr": 1540,
+      "fat": 15.9,
+      "water": 57.7,
+      "boneMass": 3.03,
+      "muscleMass": 56.45,
+      "proteinPercentage": 22.1,
+      "visceralFat": 8.11,
+      "metabolicAge": 18,
+      "bodyType": 8,
+      "bodyTypeName": "balanced-skinny"
+    },
+    "expectedWithoutImpedance": {
+      "bmi": 21.3,
+      "idealWeight": 71.4,
+      "bmr": 1540
+    }
+  },
+  {
+    "input": {
+      "weight": 62.9,
+      "impedance": 461.5,
+      "height": 170,
+      "age": 35,
+      "sex": "male"
+    },
+    "expected": {
+      "bmi": 21.8,
+      "idealWeight": 63,
+      "bmr": 1378,
+      "fat": 16.2,
+      "water": 57.5,
+      "boneMass": 2.68,
+      "muscleMass": 50.02,
+      "proteinPercentage": 22,
+      "visceralFat": 8.02,
+      "metabolicAge": 23,
+      "bodyType": 8,
+      "bodyTypeName": "balanced-skinny"
+    },
+    "expectedWithoutImpedance": {
+      "bmi": 21.8,
+      "idealWeight": 63,
+      "bmr": 1378
+    }
+  },
+  {
+    "input": {
+      "weight": 62.9,
+      "impedance": 461.5,
+      "height": 160,
+      "age": 35,
+      "sex": "female"
+    },
+    "expected": {
+      "bmi": 24.6,
+      "idealWeight": 54,
+      "bmr": 1226,
+      "fat": 37,
+      "water": 45,
+      "boneMass": 2.46,
+      "muscleMass": 37.15,
+      "proteinPercentage": 14.1,
+      "visceralFat": 1,
+      "metabolicAge": 39,
+      "bodyType": 2,
+      "bodyTypeName": "overweight"
+    },
+    "expectedWithoutImpedance": {
+      "bmi": 24.6,
+      "idealWeight": 54,
+      "bmr": 1226
+    }
+  },
+  {
+    "input": {
+      "weight": 55,
+      "impedance": 520,
+      "height": 165,
+      "age": 52,
+      "sex": "female"
+    },
+    "expected": {
+      "bmi": 20.2,
+      "idealWeight": 57,
+      "bmr": 1038,
+      "fat": 25.7,
+      "water": 51,
+      "boneMass": 2.34,
+      "muscleMass": 38.55,
+      "proteinPercentage": 19.1,
+      "visceralFat": 1,
+      "metabolicAge": 31,
+      "bodyType": 8,
+      "bodyTypeName": "balanced-skinny"
+    },
+    "expectedWithoutImpedance": {
+      "bmi": 20.2,
+      "idealWeight": 57,
+      "bmr": 1038
+    }
+  },
+  {
+    "input": {
+      "weight": 48,
+      "impedance": 600,
+      "height": 158,
+      "age": 25,
+      "sex": "female"
+    },
+    "expected": {
+      "bmi": 19.2,
+      "idealWeight": 52.8,
+      "bmr": 1137,
+      "fat": 24.5,
+      "water": 51.8,
+      "boneMass": 1.96,
+      "muscleMass": 34.26,
+      "proteinPercentage": 19.6,
+      "visceralFat": 1,
+      "metabolicAge": 19,
+      "bodyType": 8,
+      "bodyTypeName": "balanced-skinny"
+    },
+    "expectedWithoutImpedance": {
+      "bmi": 19.2,
+      "idealWeight": 52.8,
+      "bmr": 1137
+    }
+  },
+  {
+    "input": {
+      "weight": 45,
+      "impedance": 610,
+      "height": 165,
+      "age": 30,
+      "sex": "female"
+    },
+    "expected": {
+      "bmi": 16.5,
+      "idealWeight": 57,
+      "bmr": 1073,
+      "fat": 17,
+      "water": 56.9,
+      "boneMass": 2,
+      "muscleMass": 35.35,
+      "proteinPercentage": 21.6,
+      "visceralFat": 1,
+      "metabolicAge": 15,
+      "bodyType": 7,
+      "bodyTypeName": "skinny"
+    },
+    "expectedWithoutImpedance": {
+      "bmi": 16.5,
+      "idealWeight": 57,
+      "bmr": 1073
+    }
+  },
+  {
+    "input": {
+      "weight": 72,
+      "impedance": 480,
+      "height": 158,
+      "age": 45,
+      "sex": "female"
+    },
+    "expected": {
+      "bmi": 28.8,
+      "idealWeight": 52.8,
+      "bmr": 1258,
+      "fat": 42.8,
+      "water": 40.9,
+      "boneMass": 2.55,
+      "muscleMass": 38.66,
+      "proteinPercentage": 12.8,
+      "visceralFat": 9.15,
+      "metabolicAge": 61,
+      "bodyType": 3,
+      "bodyTypeName": "thick-set"
+    },
+    "expectedWithoutImpedance": {
+      "bmi": 28.8,
+      "idealWeight": 52.8,
+      "bmr": 1258
+    }
+  },
+  {
+    "input": {
+      "weight": 72,
+      "impedance": 480,
+      "height": 168,
+      "age": 45,
+      "sex": "female"
+    },
+    "expected": {
+      "bmi": 25.5,
+      "idealWeight": 58.8,
+      "bmr": 1254,
+      "fat": 34.4,
+      "water": 46.9,
+      "boneMass": 2.7,
+      "muscleMass": 44.56,
+      "proteinPercentage": 15,
+      "visceralFat": 7.76,
+      "metabolicAge": 50,
+      "bodyType": 6,
+      "bodyTypeName": "balanced-muscular"
+    },
+    "expectedWithoutImpedance": {
+      "bmi": 25.5,
+      "idealWeight": 58.8,
+      "bmr": 1254
+    }
+  },
+  {
+    "input": {
+      "weight": 58,
+      "impedance": 500,
+      "height": 175,
+      "age": 15,
+      "sex": "male"
+    },
+    "expected": {
+      "bmi": 18.9,
+      "idealWeight": 66.5,
+      "bmr": 1481,
+      "fat": 9.6,
+      "water": 62,
+      "boneMass": 2.72,
+      "muscleMass": 49.72,
+      "proteinPercentage": 23.7,
+      "visceralFat": 1.37,
+      "metabolicAge": 15,
+      "bodyType": 8,
+      "bodyTypeName": "balanced-skinny"
+    },
+    "expectedWithoutImpedance": {
+      "bmi": 18.9,
+      "idealWeight": 66.5,
+      "bmr": 1481
+    }
+  },
+  {
+    "input": {
+      "weight": 120,
+      "impedance": 380,
+      "height": 175,
+      "age": 65,
+      "sex": "male"
+    },
+    "expected": {
+      "bmi": 39.2,
+      "idealWeight": 66.5,
+      "bmr": 1957,
+      "fat": 40.5,
+      "water": 42.5,
+      "boneMass": 3.65,
+      "muscleMass": 67.81,
+      "proteinPercentage": 14,
+      "visceralFat": 21.45,
+      "metabolicAge": 80,
+      "bodyType": 3,
+      "bodyTypeName": "thick-set"
+    },
+    "expectedWithoutImpedance": {
+      "bmi": 39.2,
+      "idealWeight": 66.5,
+      "bmr": 1957
+    }
+  },
+  {
+    "input": {
+      "weight": 95,
+      "impedance": 410,
+      "height": 150,
+      "age": 40,
+      "sex": "male"
+    },
+    "expected": {
+      "bmi": 42.2,
+      "idealWeight": 49,
+      "bmr": 1827,
+      "fat": 39.7,
+      "water": 43,
+      "boneMass": 2.91,
+      "muscleMass": 54.34,
+      "proteinPercentage": 14.2,
+      "visceralFat": 18.79,
+      "metabolicAge": 67,
+      "bodyType": 3,
+      "bodyTypeName": "thick-set"
+    },
+    "expectedWithoutImpedance": {
+      "bmi": 42.2,
+      "idealWeight": 49,
+      "bmr": 1827
+    }
+  },
+  {
+    "input": {
+      "weight": 40,
+      "impedance": 700,
+      "height": 150,
+      "age": 10,
+      "sex": "female"
+    },
+    "expected": {
+      "bmi": 17.8,
+      "idealWeight": 48,
+      "bmr": 1152,
+      "fat": 21.3,
+      "water": 54,
+      "boneMass": 1.72,
+      "muscleMass": 29.75,
+      "proteinPercentage": 20.4,
+      "visceralFat": 1,
+      "metabolicAge": 15,
+      "bodyType": 4,
+      "bodyTypeName": "lack-exerscise"
+    },
+    "expectedWithoutImpedance": {
+      "bmi": 17.8,
+      "idealWeight": 48,
+      "bmr": 1152
+    }
+  }
+]

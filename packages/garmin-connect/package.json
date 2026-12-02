@@ -1,0 +1,25 @@
+{
+  "name": "@mi-scale/garmin",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Garmin Connect from the browser: login with MFA, OAuth2 tokens, FIT weight files, upload, and the pass-through proxy it needs",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./proxy": "./src/proxy.ts",
+    "./node": "./src/node.ts",
+    "./vite": "./src/vite.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@garmin/fitsdk": "^21.222.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.4",
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2"
+  }
+}

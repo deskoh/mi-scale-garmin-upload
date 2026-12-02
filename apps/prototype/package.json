@@ -1,0 +1,24 @@
+{
+  "name": "prototype",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "dev:phone": "vite --host --mode https",
+    "build": "tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit",
+    "preview": "vite preview",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@mi-scale/ble": "workspace:*",
+    "@mi-scale/garmin": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.4",
+    "@vitejs/plugin-basic-ssl": "^2.3.0",
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2",
+    "@garmin/fitsdk": "^21.222.0"
+  }
+}

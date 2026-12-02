@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#ff6900" />
+    <meta name="description" content="Weigh yourself on a Xiaomi scale and upload the weigh-in to Garmin Connect as a FIT file." />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icons/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+    <title>MiScale Garmin</title>
+  </head>
+  <body>
+    <header class="topbar">
+      <h1>MiScale Garmin</h1>
+      <button id="garminBadge" class="badge" type="button">Garmin</button>
+    </header>
+
+    <main>
+      <!-- ============ Weigh ============ -->
+      <section id="view-weigh" class="view">
+        <div id="banner" class="banner" hidden></div>
+
+        <div class="dial" id="dial">
+          <div class="dial-inner">
+            <div id="weight" class="weight empty">0.00</div>
+            <div class="unit">kg</div>
+            <div id="readingMeta" class="reading-meta"></div>
+          </div>
+        </div>
+        <p id="weighStatus" class="weigh-status">Wake the scale with a tap of your foot, then tap Weigh in.</p>
+
+        <div class="stack">
+          <button id="weighBtn" class="btn primary big" type="button">Weigh in</button>
+          <button id="cancelBtn" class="btn ghost" type="button" hidden>Cancel</button>
+        </div>
+
+        <div id="result"></div>
+
+        <details class="card" id="moreWays">
+          <summary>Add a weigh-in without the scale</summary>
+          <form id="manualForm" class="form">
+            <label>Weight (kg)
+              <input id="manualWeight" type="number" inputmode="decimal" step="0.05" min="2" max="300" required />
+            </label>
+            <label>Impedance (Ω) <small>optional, for body composition</small>
+              <input id="manualImpedance" type="number" inputmode="numeric" step="0.1" min="1" max="3000" />
+            </label>
+            <label>Measured at
+              <input id="manualDate" type="datetime-local" required />
+            </label>
+            <button class="btn" type="submit">Add weigh-in</button>
+          </form>
+          <hr />
+          <label class="file-btn btn">
+            Upload a .fit file to Garmin…
+            <input id="fitFile" type="file" accept=".fit,application/octet-stream" hidden />
+          </label>
+        </details>
+      </section>
+
+      <!-- ============ History ============ -->
+      <section id="view-history" class="view" hidden>
+        <div class="section-head">
+          <h2>History</h2>
+          <button id="uploadPending" class="btn small" type="button" hidden>Upload pending</button>
+        </div>
+        <ul id="historyList" class="history"></ul>
+        <p id="historyEmpty" class="empty">No weigh-ins yet.</p>
+      </section>
+
+      <!-- ============ Settings ============ -->
+      <section id="view-settings" class="view" hidden>
+        <div id="installCard" class="card" hidden>
+          <h2>Install</h2>
+          <p class="hint">Add the app to your home screen to open it like a native app.</p>
+          <button id="installBtn" class="btn primary" type="button">Install app</button>
+        </div>
+
+        <form class="card form" id="profileForm">
+          <h2>Your profile</h2>
+          <p class="hint">The scale only measures weight and impedance. Body composition is calculated from these.</p>
+          <label>Height (cm)
+            <input id="height" type="number" inputmode="numeric" min="50" max="250" required />
+          </label>
+          <label>Birth date
+            <input id="birthDate" type="date" required />
+          </label>
+          <label>Sex
+            <select id="sex">
+              <option value="male">Male</option>
+              <option value="female">Female</option>
+            </select>
+          </label>
+        </form>
+
+        <form class="card form" id="scaleForm">
+          <h2>Scale</h2>
+          <label>Model
+            <select id="scaleModel">
+              <option value="gatt">Mi Body Composition Scale / Mi Smart Scale</option>
+              <option value="s400">Xiaomi S400</option>
+            </select>
+          </label>
+          <div id="s400Fields" hidden>
+            <p class="hint">
+              The S400 encrypts its readings. Get the bind key from Xiaomi Cloud (for example with Xiaomi Cloud Tokens
+              Extractor). The MAC address fills itself in when the scale announces it. Android Chrome needs
+              <code>chrome://flags/#enable-experimental-web-platform-features</code> enabled.
+            </p>
+            <label>MAC address
+              <input id="s400Mac" autocomplete="off" placeholder="AA:BB:CC:DD:EE:FF" spellcheck="false" />
+            </label>
+            <label>Bind key
+              <input id="s400BindKey" type="password" autocomplete="off" placeholder="32 hex characters" spellcheck="false" />
+            </label>
+          </div>
+          <button id="forgetScale" class="btn small ghost" type="button">Choose a different scale next time</button>
+        </form>
+
+        <div class="card">
+          <h2>Garmin Connect</h2>
+          <p id="garminState" class="garmin-state"></p>
+
+          <form id="garminLoginForm" class="form" autocomplete="on">
+            <label>Email
+              <input id="garminEmail" type="email" autocomplete="username" required />
+            </label>
+            <label>Password
+              <input id="garminPassword" type="password" autocomplete="current-password" required />
+            </label>
+            <label>Server
+              <select id="garminDomain">
+                <option value="garmin.com">garmin.com</option>
+                <option value="garmin.cn">garmin.cn (China)</option>
+              </select>
+            </label>
+            <button id="garminLogin" class="btn primary" type="submit">Log in</button>
+            <p class="hint">The password goes to Garmin only and is never stored.</p>
+          </form>
+
+          <form id="garminMfaForm" class="form" hidden>
+            <p id="garminMfaHint" class="hint"></p>
+            <label>Code
+              <input id="garminMfaCode" inputmode="numeric" autocomplete="one-time-code" required />
+            </label>
+            <div class="row">
+              <button class="btn primary" type="submit">Verify</button>
+              <button id="garminMfaCancel" class="btn ghost" type="button">Cancel</button>
+            </div>
+          </form>
+
+          <div id="garminLoggedIn" class="stack" hidden>
+            <label class="switch">
+              <input id="autoUpload" type="checkbox" />
+              <span>Upload new weigh-ins automatically</span>
+            </label>
+            <div class="row">
+              <button id="garminCheck" class="btn small" type="button">Check session</button>
+              <button id="garminLogout" class="btn small ghost" type="button">Log out</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Data</h2>
+          <p class="hint">Settings, history and Garmin tokens are kept on this device only.</p>
+          <button id="clearHistory" class="btn small danger" type="button">Delete history</button>
+          <details class="log-details">
+            <summary>Debug log</summary>
+            <pre id="log" class="log"></pre>
+            <button id="copyLog" class="btn small" type="button">Copy log</button>
+          </details>
+        </div>
+      </section>
+    </main>
+
+    <nav class="tabbar" aria-label="Sections">
+      <button class="tab active" data-tab="weigh" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" /><path d="M8 8.5a5 5 0 0 1 8 0M12 12l1.5-3" /></svg>
+        Weigh
+      </button>
+      <button class="tab" data-tab="history" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M4 19h16M8 15l3-4 3 2 5-6" /></svg>
+        History
+      </button>
+      <button class="tab" data-tab="settings" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3" /><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1" /></svg>
+        Settings
+      </button>
+    </nav>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>

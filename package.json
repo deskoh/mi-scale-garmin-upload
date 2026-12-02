@@ -1,0 +1,20 @@
+{
+  "name": "mi-scale-garmin-upload",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "pnpm --filter prototype dev",
+    "dev:phone": "pnpm --filter prototype dev:phone",
+    "pwa": "pnpm --filter pwa dev",
+    "pwa:phone": "pnpm --filter pwa dev:phone",
+    "pwa:start": "pnpm --filter pwa build && pnpm --filter pwa start",
+    "pwa:deploy": "pnpm --filter pwa run deploy",
+    "build": "pnpm -r build",
+    "test": "pnpm -r test",
+    "typecheck": "pnpm -r typecheck"
+  },
+  "devDependencies": {
+    "@types/web-bluetooth": "^0.0.22",
+    "typescript": "^7.0.2"
+  }
+}

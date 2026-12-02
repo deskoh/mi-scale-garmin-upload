@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mi Scale BLE prototype</title>
+  </head>
+  <body>
+    <main>
+      <h1>Mi Scale BLE prototype</h1>
+      <div id="support" class="banner"></div>
+
+      <section class="card">
+        <h2>1. Select scale</h2>
+        <p class="hint">
+          Step on the scale first so it wakes up, then pick it in the browser dialog. Browsers can't connect by
+          Bluetooth address — Web Bluetooth hides MAC addresses and always requires the picker.
+        </p>
+        <label><input type="checkbox" id="acceptAll" /> Show all Bluetooth devices in the picker</label>
+        <div class="row">
+          <button id="select">Select scale…</button>
+        </div>
+        <dl class="status">
+          <dt>Device</dt><dd id="devName">–</dd>
+          <dt>Type</dt><dd id="devKind">–</dd>
+          <dt>GATT</dt><dd id="devState">disconnected</dd>
+          <dt>Advertisements</dt><dd id="advState">off</dd>
+        </dl>
+      </section>
+
+      <section class="card">
+        <h2>Your profile</h2>
+        <p class="hint">Needed to calculate body composition. The scale only sends weight and impedance. Saved in this browser's localStorage only.</p>
+        <div class="row">
+          <label>Height (cm) <input id="height" type="number" min="50" max="250" size="5" /></label>
+          <label>Birth date <input id="birthDate" type="date" /></label>
+          <label>Sex
+            <select id="sex">
+              <option value="male">Male</option>
+              <option value="female">Female</option>
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="reading">
+          <div id="weight" class="weight">–</div>
+          <div id="readingMeta" class="meta"></div>
+        </div>
+        <div id="composition" class="composition"></div>
+        <p class="hint">Click a row in the measurements table to show its body composition.</p>
+      </section>
+
+      <section class="card">
+        <h2>2a. GATT connection <small>(Mi Smart Scale / Mi Body Composition Scale 1 &amp; 2)</small></h2>
+        <div class="row">
+          <button id="connect" data-needs-device disabled>Connect</button>
+          <button id="disconnect" disabled>Disconnect</button>
+        </div>
+        <div class="row">
+          <button id="live" data-needs-conn disabled>Start live</button>
+          <button id="wait" data-needs-conn disabled>Wait for final reading</button>
+        </div>
+        <div class="row">
+          <label>User id (hex) <input id="userId" value="4d53" size="6" /></label>
+          <label><input type="checkbox" id="markRead" /> Mark as read</label>
+          <button id="history" data-needs-conn disabled>Fetch history</button>
+        </div>
+        <div class="row">
+          <button id="syncTime" data-needs-conn disabled>Sync scale clock</button>
+          <button id="describe" data-needs-conn disabled>Describe GATT</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>2b. Advertisements <small>(S400, or any model without connecting)</small></h2>
+        <p class="hint">
+          Same approach as the Android app: listen to broadcasts. Needs Chrome with
+          <code>chrome://flags/#enable-experimental-web-platform-features</code> enabled. The S400 also needs its MAC
+          address and BLE bind key for decryption. The MAC is filled in automatically if the scale announces it.
+        </p>
+        <div class="row">
+          <label class="grow">MAC address <input id="mac" placeholder="84:46:93:64:A5:E6" autocomplete="off" class="grow" /></label>
+        </div>
+        <div class="row">
+          <label class="grow">BLE bind key <input id="bindKey" type="password" placeholder="32 hex characters" autocomplete="off" class="grow" /></label>
+          <label><input type="checkbox" id="showKey" /> show</label>
+        </div>
+        <p class="hint">Saved in this browser's localStorage only.</p>
+        <div class="row">
+          <button id="adv" data-needs-device disabled>Watch advertisements</button>
+          <button id="advWait" data-needs-device disabled>Wait for final reading</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>3. Garmin Connect</h2>
+        <p class="hint">
+          Requests go through the dev server's <code>/garmin-proxy</code> (browsers can't call Garmin directly). Your
+          password is sent to Garmin once and never stored. The resulting tokens are kept in this browser's
+          localStorage; they grant access to your Garmin account, so log out on shared machines.
+        </p>
+        <dl class="status">
+          <dt>Session</dt><dd id="garminState">logged out</dd>
+        </dl>
+        <form id="garminLoginForm" class="row">
+          <label class="grow">Email <input id="garminEmail" type="email" autocomplete="username" class="grow" /></label>
+          <label class="grow">Password <input id="garminPassword" type="password" autocomplete="current-password" class="grow" /></label>
+          <label>Server
+            <select id="garminDomain">
+              <option value="garmin.com">Global</option>
+              <option value="garmin.cn">China</option>
+            </select>
+          </label>
+          <button id="garminLogin" type="submit">Log in</button>
+        </form>
+        <form id="garminMfaForm" class="row" hidden>
+          <label>MFA code <input id="garminMfaCode" inputmode="numeric" autocomplete="one-time-code" size="8" /></label>
+          <button id="garminMfaSubmit" type="submit">Verify</button>
+          <button id="garminMfaCancel" type="button">Cancel</button>
+          <span id="garminMfaHint" class="hint"></span>
+        </form>
+        <div class="row">
+          <button id="garminCheck" data-needs-garmin disabled>Check session</button>
+          <button id="garminLogout" data-needs-garmin disabled>Log out</button>
+        </div>
+        <h3>Selected measurement</h3>
+        <p class="hint">Click a row in Measurements, then upload it as a weigh-in with its body composition.</p>
+        <div class="row">
+          <button id="garminUploadSelected" data-needs-garmin disabled>Upload to Garmin</button>
+          <button id="garminDownloadSelected">Download .fit</button>
+        </div>
+        <pre id="garminFitPreview"></pre>
+        <h3>Existing FIT file</h3>
+        <div class="row">
+          <label class="grow">FIT file <input id="garminFit" type="file" accept=".fit" /></label>
+          <button id="garminUpload" data-needs-garmin disabled>Upload</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Measurements</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Received</th><th>Source</th><th>Weight</th><th>Impedance</th><th>HR</th><th>Flags</th><th>Scale time</th><th>Raw</th></tr>
+            </thead>
+            <tbody id="measurements"></tbody>
+          </table>
+        </div>
+        <button id="clearMeasurements">Clear</button>
+      </section>
+
+      <section class="card">
+        <h2>Log</h2>
+        <pre id="log"></pre>
+        <div class="row">
+          <button id="copyLog">Copy log</button>
+          <button id="clearLog">Clear</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Add raw packets</h2>
+        <p class="hint">
+          Paste raw packet hex (e.g. from the log or an earlier session), one packet per line. <b>Parse</b> shows the
+          decoded result; <b>Add to measurements</b> adds the packets to the table. Added packets are kept in this
+          browser's localStorage. S400 packets use the MAC address and bind key above.
+        </p>
+        <textarea id="parseHex" rows="3" placeholder="48 59 d5 3b 29 ee ae 11 8c f3 6f 35 85 05 66 3c 52 08 00 00 af ad 80 76"></textarea>
+        <div class="row">
+          <label>Type
+            <select id="parseKind">
+              <option value="auto">Auto-detect</option>
+              <option value="body-composition">Body composition (13 bytes)</option>
+              <option value="weight">Weight (10 bytes)</option>
+              <option value="s400">S400 (encrypted MiBeacon)</option>
+            </select>
+          </label>
+          <label>Measured at <input id="parseDate" type="datetime-local" /></label>
+        </div>
+        <p class="hint">"Measured at" is used for packets without their own timestamp (all S400 packets). Leave it empty if unknown.</p>
+        <div class="row">
+          <button id="parseBtn">Parse</button>
+          <button id="addBtn">Add to measurements</button>
+        </div>
+        <pre id="parseOut"></pre>
+      </section>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

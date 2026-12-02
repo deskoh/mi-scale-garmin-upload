@@ -1,0 +1,165 @@
+:root {
+  font-family: system-ui, sans-serif;
+  color-scheme: light dark;
+  --accent: #ff6900;
+  --muted: #888;
+  --border: color-mix(in srgb, currentColor 20%, transparent);
+}
+body {
+  margin: 0;
+}
+main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+h1 {
+  font-size: 1.4rem;
+}
+h2 {
+  font-size: 1.05rem;
+  margin: 0 0 0.5rem;
+}
+.card {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+.banner {
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+}
+.banner.ok {
+  background: color-mix(in srgb, green 15%, transparent);
+}
+.banner.bad {
+  background: color-mix(in srgb, red 20%, transparent);
+}
+.hint {
+  color: var(--muted);
+  margin: 0 0 0.5rem;
+  font-size: 0.9rem;
+}
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  margin: 0.5rem 0;
+}
+.grow {
+  flex: 1;
+  min-width: 12rem;
+}
+button {
+  padding: 0.5rem 0.9rem;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--accent);
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}
+button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+input,
+select {
+  padding: 0.4rem;
+  font: inherit;
+}
+.status {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.2rem 1rem;
+  margin: 0.5rem 0 0;
+}
+.status dt {
+  color: var(--muted);
+}
+.status dd {
+  margin: 0;
+}
+.reading {
+  text-align: center;
+  padding: 0.5rem 0 1rem;
+}
+.weight {
+  font-size: 3.5rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.weight.stable {
+  color: var(--accent);
+}
+.meta {
+  color: var(--muted);
+}
+.table-wrap {
+  overflow-x: auto;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.85rem;
+}
+th,
+td {
+  text-align: left;
+  padding: 0.3rem 0.5rem;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+td.raw {
+  font-family: ui-monospace, monospace;
+}
+pre {
+  max-height: 320px;
+  overflow: auto;
+  font-size: 0.8rem;
+  background: color-mix(in srgb, currentColor 6%, transparent);
+  padding: 0.5rem;
+  border-radius: 6px;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.composition {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 0.5rem;
+}
+.composition .metric {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.5rem;
+}
+.composition .metric .label {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+.composition .metric .value {
+  font-size: 1.3rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+#measurements tr {
+  cursor: pointer;
+}
+#measurements tr.selected {
+  background: color-mix(in srgb, var(--accent) 15%, transparent);
+}
+textarea {
+  width: 100%;
+  box-sizing: border-box;
+  font-family: ui-monospace, monospace;
+  font-size: 0.85rem;
+  padding: 0.4rem;
+}
+
+[hidden] {
+  display: none !important;
+}
